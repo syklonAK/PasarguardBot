@@ -81,6 +81,7 @@ async def is_support_message(event: Message) -> bool:
         "bt.menu_help",
         "bt.menu_my_services",
         "bt.menu_profile",
+        "bt.menu_referral",
         "bt.menu_support",
         "bt.menu_uptime",
     ]
@@ -93,6 +94,7 @@ async def is_support_message(event: Message) -> bool:
         "bt.menu_help": "📚 راهنما",
         "bt.menu_my_services": "🔑 سرویس های من",
         "bt.menu_profile": "🙍 پروفایل من",
+        "bt.menu_referral": "👥 زیرمجموعه گیری",
         "bt.menu_support": "☎️ پشتیبانی",
         "bt.menu_uptime": "🔋 وضعیت سرویس ها",
     }

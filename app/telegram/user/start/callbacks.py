@@ -6,6 +6,7 @@ from telethon import events
 
 from app.db.crud.channels import ChannelManager
 from app.db.crud.user import clear_reactivatable_status
+from app.services.referral import apply_pending_referral
 from app.telegram.keyboards.home import bhome_buttons
 from app.telegram.shared.guards.channel_gate import (
     CHANNEL_JOIN_MESSAGE,
@@ -14,6 +15,7 @@ from app.telegram.shared.guards.channel_gate import (
 )
 from app.telegram.shared.utils.maintenance import bot_is_offline
 from app.telegram.state import get_step
+from app.telegram.user.referral.helpers import notify_referrer
 from app.telegram.user.start import helpers
 from app.utils.formatting.dates import Time_Date
 
@@ -28,6 +30,9 @@ async def check_join_callback(event: events.CallbackQuery.Event):
 
     if not not_joined_channels:
         await clear_reactivatable_status(event.sender_id)
+        registered_referrer = await apply_pending_referral(event.sender_id)
+        if registered_referrer:
+            await notify_referrer(registered_referrer)
         await event.delete()
         await event.answer("✅ شما در تمام کانال‌ها عضو هستید!", alert=False)
         welcome_text = await helpers.fetch_welcome_text()

@@ -1,0 +1,23 @@
+from sqlalchemy import BigInteger, Integer
+from sqlalchemy.orm import Mapped, mapped_column
+
+from app.db.base import Base
+
+
+class ReferralReward(Base):
+    """Free config granted to a user for reaching the referral threshold."""
+
+    __tablename__ = "referral_rewards"
+
+    id: Mapped[int] = mapped_column(
+        BigInteger().with_variant(Integer, "sqlite"),
+        primary_key=True,
+        autoincrement=True,
+    )
+    user_id: Mapped[int] = mapped_column(BigInteger, index=True)
+    service_code: Mapped[int | None] = mapped_column(BigInteger, nullable=True)
+    invites_used: Mapped[int] = mapped_column(Integer, default=0)
+    created_at: Mapped[int | None] = mapped_column(BigInteger, nullable=True)
+
+    def __repr__(self):
+        return f"<ReferralReward(user_id={self.user_id}, service_code={self.service_code})>"

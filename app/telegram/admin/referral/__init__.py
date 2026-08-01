@@ -1,0 +1,1 @@
+"""Admin referral settings package."""

@@ -16,7 +16,7 @@ logger = get_logger(__name__)
 BOT_LANGUAGE = "fa"
 
 # Deep-link params that must pass channel gate before shop/balance/trial handlers run.
-RESERVED_START_PARAMS = frozenset({"buy", "free", "charge"})
+RESERVED_START_PARAMS = frozenset({"buy", "free", "charge", "referral"})
 
 CHANNEL_JOIN_MESSAGE = "برای استفاده از ربات باید در کانال‌های زیر عضو شوید:\n<blockquote expandable>{date}</blockquote>"
 
