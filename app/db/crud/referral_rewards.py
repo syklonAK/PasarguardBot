@@ -10,17 +10,22 @@ log = get_logger(__name__)
 
 
 class ReferralRewardCRUD:
-    async def reserve_reward(self, user_id: int, invites_used: int, created_at: int) -> int | None:
+    async def reserve_reward(self, user_id: int, reward_index: int, invites_used: int, created_at: int) -> int | None:
         """Claim the reward slot before the config is built. None when it is already taken."""
         async with Session() as session:
             try:
-                reward = ReferralReward(user_id=user_id, invites_used=invites_used, created_at=created_at)
+                reward = ReferralReward(
+                    user_id=user_id,
+                    reward_index=reward_index,
+                    invites_used=invites_used,
+                    created_at=created_at,
+                )
                 session.add(reward)
                 await session.commit()
                 return reward.id
             except IntegrityError:
                 await session.rollback()
-                log.info("Referral reward slot %s already taken for user %s", invites_used, user_id)
+                log.info("Referral reward slot %s already taken for user %s", reward_index, user_id)
                 return None
             except SQLAlchemyError as e:
                 await session.rollback()

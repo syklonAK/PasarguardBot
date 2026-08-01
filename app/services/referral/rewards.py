@@ -72,10 +72,10 @@ async def _issue_referral_reward(user_id: int) -> ReferralReward:
         raise ReferralRewardError("پنل تنظیم‌شده برای جایزه پیدا نشد.")
 
     reward_crud = ReferralRewardCRUD()
-    invites_used = config.required_invites * (status.claimed + 1)
     reward_id = await reward_crud.reserve_reward(
         user_id=user_id,
-        invites_used=invites_used,
+        reward_index=status.claimed + 1,
+        invites_used=status.invites,
         created_at=Time_Date()["stamp"],
     )
     if reward_id is None:

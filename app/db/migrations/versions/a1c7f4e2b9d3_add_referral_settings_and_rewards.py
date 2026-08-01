@@ -39,10 +39,11 @@ def upgrade() -> None:
             sa.Column('id', sa.BigInteger().with_variant(sa.Integer, 'sqlite'), autoincrement=True, nullable=False),
             sa.Column('user_id', sa.BigInteger(), nullable=False),
             sa.Column('service_code', sa.BigInteger(), nullable=True),
+            sa.Column('reward_index', sa.Integer(), nullable=False, server_default=sa.text('1')),
             sa.Column('invites_used', sa.Integer(), nullable=False, server_default=sa.text('0')),
             sa.Column('created_at', sa.BigInteger(), nullable=True),
             sa.PrimaryKeyConstraint('id'),
-            sa.UniqueConstraint('user_id', 'invites_used', name='uq_referral_rewards_user_invites'),
+            sa.UniqueConstraint('user_id', 'reward_index', name='uq_referral_rewards_user_index'),
         )
         op.create_index(op.f('ix_referral_rewards_user_id'), 'referral_rewards', ['user_id'], unique=False)
 
