@@ -8,6 +8,7 @@ from telethon.tl.custom import Message
 from app import Kenzo
 from app.db.crud.user import UserCRUD, add_user, clear_reactivatable_status
 from app.logger import get_logger
+from app.services.referral import apply_pending_referral, parse_referral_start_param, store_pending_referral
 from app.telegram.keyboards.home import bhome_buttons
 from app.telegram.shared.guards.channel_gate import (
     extract_start_param,
@@ -17,6 +18,7 @@ from app.telegram.shared.start_params import is_documented_start_param
 from app.telegram.shared.utils.help_download import download_app_file
 from app.telegram.shared.utils.maintenance import bot_is_offline
 from app.telegram.state import clear_user, get_step, set_step
+from app.telegram.user.referral.helpers import notify_referrer
 from app.telegram.user.start import helpers
 from app.utils.formatting.dates import Time_Date
 
@@ -35,6 +37,10 @@ async def start_command_handler(event: Message):
     logger.info("handling /start with param=%s", param)
     existing_user = info
 
+    referrer_id = parse_referral_start_param(param)
+    if referrer_id and not existing_user:
+        await store_pending_referral(event.sender_id, referrer_id)
+
     not_joined_channels = await get_not_joined_channels(event.sender_id)
     if not_joined_channels:
         await helpers.prompt_channel_join(event, lang)
@@ -48,6 +54,10 @@ async def start_command_handler(event: Message):
             language=lang,
         )
 
+    registered_referrer = await apply_pending_referral(event.sender_id)
+    if registered_referrer:
+        await notify_referrer(registered_referrer)
+
     await clear_user(event.sender_id)
     await set_step(event.sender_id, "start")
     welcome_text = await helpers.fetch_welcome_text()
@@ -58,7 +68,7 @@ async def start_command_handler(event: Message):
     else:
         if helpers.parse_discount_start_param(param):
             await helpers.handle_discount_start_param(event.sender_id, param)
-        elif param and not is_documented_start_param(param):
+        elif param and not referrer_id and not is_documented_start_param(param):
             logger.info("Unknown start param %r — showing welcome menu", param)
         await helpers.send_welcome_menu(event, welcome_text, lang)
 

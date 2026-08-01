@@ -73,12 +73,22 @@ DEFAULT_RESELLER_SETTINGS: dict[str, Any] = {
     "reseller_min_wallet_balance": 100000,
 }
 
+DEFAULT_REFERRAL_SETTINGS: dict[str, Any] = {
+    "referral_mode": False,
+    "referral_required_invites": 3,
+    "referral_panel_id": 0,
+    "referral_volume_gb": 0,
+    "referral_days": 0,
+    "referral_max_rewards": 1,
+}
+
 SETTINGS_SECTION_DEFAULTS: dict[str, dict[str, Any]] = {
     "core_settings": DEFAULT_CORE_SETTINGS,
     "payment_settings": DEFAULT_PAYMENT_SETTINGS,
     "purchase_settings": DEFAULT_PURCHASE_SETTINGS,
     "service_tools_settings": DEFAULT_SERVICE_TOOLS_SETTINGS,
     "reseller_settings": DEFAULT_RESELLER_SETTINGS,
+    "referral_settings": DEFAULT_REFERRAL_SETTINGS,
 }
 
 SETTINGS_SECTION_COLUMNS = tuple(SETTINGS_SECTION_DEFAULTS)
@@ -168,6 +178,13 @@ class Settings(Base):
         server_default=text("'{}'"),
     )
     reseller_settings: Mapped[dict[str, Any]] = mapped_column(
+        JSON,
+        nullable=False,
+        default=dict,
+        insert_default=dict,
+        server_default=text("'{}'"),
+    )
+    referral_settings: Mapped[dict[str, Any]] = mapped_column(
         JSON,
         nullable=False,
         default=dict,

@@ -97,6 +97,7 @@ async def create_keyboard_buttons_admin_buttons(page: int = 1):
                     await _keyboard_admin_button(keyboard_crud, "bt.menu_profile", 1),
                     await _keyboard_admin_button(keyboard_crud, "bt.menu_add_balance", 1),
                 ],
+                [await _keyboard_admin_button(keyboard_crud, "bt.menu_referral", 1)],
                 [
                     await _keyboard_admin_button(keyboard_crud, "bt.menu_support", 1),
                     await _keyboard_admin_button(keyboard_crud, "bt.menu_uptime", 1),

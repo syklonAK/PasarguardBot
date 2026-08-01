@@ -86,7 +86,7 @@ Panel_Admin_Buttons = [
     [create_button("💳 تنظیمات درگاه"), create_button("👥 آمار گیری")],
     [create_button("📚 منوی پنل ها"), create_button("⚙️ تنظیمات ربات")],
     [create_button("🎟 کدتخفیف"), create_button("🗞 ساخت پلن")],
-    [create_button("🏢 پلن نمایندگی")],
+    [create_button("🏢 پلن نمایندگی"), create_button("👥 مدیریت زیرمجموعه گیری")],
     [create_button("👤 مدیریت کاربر"), create_button("📮 ارسال همگانی")],
     [create_button("📥 فوروارد همگانی")],
     [create_button("➖ کسر موجودی"), create_button("➕ افزودن موجودی")],

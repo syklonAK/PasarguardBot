@@ -3,11 +3,14 @@
 from __future__ import annotations
 
 from app.telegram.shared.start_params import (
+    MAIN_START_PARAMS,
     get_documented_param_order,
     get_documented_start_params,
 )
 
 _documented = get_documented_start_params()
+
+MAIN_PRESET_KEYS = tuple(MAIN_START_PARAMS)
 
 URL_PRESET_KEYS = get_documented_param_order()
 
@@ -34,11 +37,11 @@ def format_admin_links_message(bot_username: str) -> str:
     lines = ["🔗 **لینک‌های آماده ربات:**\n"]
 
     lines.append("**▫️ اصلی**")
-    for key in ("start", "free", "buy", "charge"):
+    for key in MAIN_PRESET_KEYS:
         label, desc = _documented[key]
         lines.append(f"**{label}** — {desc}\n`{build_preset_url(bot_username, key)}`\n")
 
-    app_keys = [key for key in URL_PRESET_KEYS if key not in ("start", "free", "buy", "charge")]
+    app_keys = [key for key in URL_PRESET_KEYS if key not in MAIN_PRESET_KEYS]
     if app_keys:
         lines.append("**▫️ دانلود اپ**")
         for key in app_keys:

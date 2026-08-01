@@ -15,9 +15,10 @@ MAIN_START_PARAMS: dict[str, tuple[str, str]] = {
     "free": ("📥 سرویس تست", "لینک دریافت سرویس تست"),
     "buy": ("🛍 خرید سرویس", "لینک خرید سرویس"),
     "charge": ("💰 افزایش موجودی", "لینک افزایش موجودی"),
+    "referral": ("👥 زیرمجموعه‌گیری", "لینک صفحه زیرمجموعه‌گیری و کانفیگ رایگان"),
 }
 
-_MAIN_ORDER = ("start", "free", "buy", "charge")
+_MAIN_ORDER = ("start", "free", "buy", "charge", "referral")
 
 
 def _app_start_params() -> dict[str, tuple[str, str]]:
