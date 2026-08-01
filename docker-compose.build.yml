@@ -1,0 +1,12 @@
+# Build the bot image from local source instead of pulling it from GHCR.
+# Usage (from the repo root):
+#   docker compose -f docker-compose.yml -f docker-compose.build.yml up -d --build
+services:
+  bot:
+    image: pasarguardbot:local
+    pull_policy: build
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        VERSION: local

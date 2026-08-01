@@ -40,6 +40,20 @@ pasarguardbot update      # آپدیت
 
 پورت‌های پیش‌فرض: ربات/FastAPI `6160`، Redis `6161`، MariaDB `6162`، phpMyAdmin `6163`.
 
+## اجرای داکری از روی سورس (بیلد محلی)
+
+اگر نمی‌خواهی ایمیج آماده از GHCR بیاید (مثلاً روی فورک خودت یا وقتی پکیج منتشر نشده)، ایمیج را روی همان سرور بیلد کن:
+
+```bash
+git clone https://github.com/syklonAK/PasarguardBot.git /opt/pasarguardbot/src
+cd /opt/pasarguardbot/src
+PASARGUARDBOT_CONFIG_DIR=/opt/pasarguardbot docker compose \
+  --env-file /opt/pasarguardbot/.env \
+  -f docker-compose.yml -f docker-compose.build.yml up -d --build
+```
+
+برای آپدیت: `git pull` و دوباره همان دستور `up -d --build`. مایگریشن‌ها موقع بالا آمدن کانتینر خودکار اجرا می‌شوند.
+
 ## نصب دستی (توسعه)
 
 نیازمندی: Python 3.14 و [uv](https://docs.astral.sh/uv/).
