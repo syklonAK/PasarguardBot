@@ -30,6 +30,8 @@ def upgrade() -> None:
     if not _has_column(inspector, 'settings', 'referral_settings'):
         op.add_column('settings', sa.Column('referral_settings', sa.JSON(), nullable=True))
         bind.execute(sa.text("UPDATE settings SET referral_settings = '{}' WHERE referral_settings IS NULL"))
+        if bind.dialect.name != 'sqlite':
+            op.alter_column('settings', 'referral_settings', existing_type=sa.JSON(), nullable=False)
 
     if 'referral_rewards' not in inspector.get_table_names():
         op.create_table(
@@ -40,6 +42,7 @@ def upgrade() -> None:
             sa.Column('invites_used', sa.Integer(), nullable=False, server_default=sa.text('0')),
             sa.Column('created_at', sa.BigInteger(), nullable=True),
             sa.PrimaryKeyConstraint('id'),
+            sa.UniqueConstraint('user_id', 'invites_used', name='uq_referral_rewards_user_invites'),
         )
         op.create_index(op.f('ix_referral_rewards_user_id'), 'referral_rewards', ['user_id'], unique=False)
 

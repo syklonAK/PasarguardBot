@@ -1,4 +1,4 @@
-from sqlalchemy import BigInteger, Integer
+from sqlalchemy import BigInteger, Integer, UniqueConstraint
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.db.base import Base
@@ -8,6 +8,7 @@ class ReferralReward(Base):
     """Free config granted to a user for reaching the referral threshold."""
 
     __tablename__ = "referral_rewards"
+    __table_args__ = (UniqueConstraint("user_id", "invites_used", name="uq_referral_rewards_user_invites"),)
 
     id: Mapped[int] = mapped_column(
         BigInteger().with_variant(Integer, "sqlite"),
